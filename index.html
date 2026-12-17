@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sabuhi·abbasov</title>
+  <meta
+    name="description"
+    content="Sabuhi Abbasov: computer science researcher working on empirical auditing, reliability, and contestability in legal and clinical AI systems."
+  />
+
+  <!-- Editorial serif + clean metadata sans (with strong system fallbacks if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #f9f8f4;
+      --text: #161614;
+      --text-secondary: #54534e;
+      --text-muted: #84827b;
+      --border: #e5e3dc;
+      --code-bg: #efede6;
+
+      --font-serif: "EB Garamond", "CMU Serif", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --max-width: 740px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-serif);
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 5.5rem 2rem 4.5rem;
+    }
+
+    .site-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .site-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.5vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .site-name .dot {
+      color: var(--text-muted);
+      font-weight: 400;
+      margin: 0 0.04em;
+    }
+
+    .contact-bar {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .contact-bar .email {
+      color: var(--text);
+    }
+
+    .contact-bar .sep {
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: none;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--border);
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .contact-bar a {
+      color: var(--text-secondary);
+    }
+
+    .contact-bar a:hover,
+    a:hover {
+      color: #000000;
+      text-decoration: underline;
+      text-decoration-color: var(--text);
+    }
+
+    .inline-link {
+      text-decoration: underline;
+      text-decoration-color: #c8c5bc;
+    }
+
+    .arrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.68em;
+      margin-left: 0.14em;
+      color: var(--text-muted);
+      vertical-align: 0.08em;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    a:hover .arrow {
+      color: var(--text);
+      transform: translate(1px, -1px);
+    }
+
+    .bio {
+      max-width: 64ch;
+      font-size: 1.15rem;
+      line-height: 1.68;
+      color: var(--text);
+    }
+
+    .bio p {
+      margin: 0 0 1.1rem;
+    }
+
+    .bio p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section {
+      margin-top: 3.25rem;
+    }
+
+    .section-heading {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .entries {
+      border-top: 1px solid var(--border);
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 0.5rem 1.75rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entries-compact .entry {
+      padding: 0.85rem 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-top: 0.22rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .meta-primary {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-sub {
+      color: var(--text-muted);
+    }
+
+    .meta-status {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--text);
+    }
+
+    .title-link {
+      text-decoration: underline;
+      text-decoration-color: #d0cdc4;
+    }
+
+    .paper-tag {
+      margin-left: 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      vertical-align: 0.06em;
+      white-space: nowrap;
+    }
+
+    .paper-tag:hover {
+      color: var(--text);
+    }
+
+    .entry-desc {
+      margin: 0.42rem 0 0;
+      font-family: var(--font-sans);
+      font-size: 0.89rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .honors-list {
+      margin-top: 0.12rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--code-bg);
+      padding: 0.08em 0.32em;
+      border-radius: 3px;
+      color: var(--text);
+    }
+
+    .site-footer {
+      margin-top: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 3.25rem 1.35rem 3rem;
+      }
+
+      .bio {
+        font-size: 1.08rem;
+      }
+
+      .entry {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+        padding: 1rem 0;
+      }
+
+      .entry-meta {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.65rem;
+        padding-top: 0;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <h1 class="site-name">sabuhi<span class="dot" aria-hidden="true">·</span>abbasov</h1>
+
+      <nav class="contact-bar" aria-label="Primary links">
+        <span class="email">sabuhiabbasov04 [at] gmail [dot] com</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/Sabuhi416" target="_blank" rel="noopener noreferrer" class="ext-link">github<span class="arrow" aria-hidden="true">↗</span></a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://linkedin.com/in/sabuhi-abbasov" target="_blank" rel="noopener noreferrer" class="ext-link">linkedin<span class="arrow" aria-hidden="true">↗</span></a>
+        <!-- Uncomment once you upload papers/cv.pdf:
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="papers/cv.pdf">cv</a>
+        -->
+      </nav>
+    </header>
+
+    <section class="bio" aria-label="About">
+      <p>
+        I think about how to build AI systems, and the architectures for them, that make people more capable together than they are apart. When a model gives an answer, how exactly does it evaluate human input? And when it gets it wrong, how do we make the system contestable?
+      </p>
+
+      <p>
+        Previously, I was an AI product manager at Azerbaijan's National Artificial Intelligence Center (NAIC), where I built legal benchmarks, audited model bias, and worked on deployed public-sector systems including e-court.ai, <a href="https://e-qanun.ai" target="_blank" rel="noopener noreferrer" class="inline-link">e-qanun.ai<span class="arrow" aria-hidden="true">↗</span></a>, and <a href="https://neyron.ai" target="_blank" rel="noopener noreferrer" class="inline-link">neyron.ai<span class="arrow" aria-hidden="true">↗</span></a>.
+      </p>
+
+      <p>
+        In my spare time, I enjoy competitive programming (2026 ICPC Northern Eurasia Finalist). Please <a href="mailto:sabuhiabbasov04@gmail.com" class="inline-link">email me</a> if you would like to chat.
+      </p>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="publications-heading">
+      <h2 class="section-heading" id="publications-heading">Publications</h2>
+
+      <div class="entries">
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="meta-primary">2026</span>
+            <span class="meta-sub">IEEE BigData · TAAI</span>
+            <span class="meta-status">Accepted</span>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">
+              <a href="papers/statute-answer.html" class="title-link">Is a Statute an Answer? Fact Loss and Silent Presumption in a Deployed Legal AI Service for Azerbaijani Law</a>
+              <a href="papers/abbasov-2026-statute-answer.pdf" target="_blank" rel="noopener noreferrer" class="paper-tag">[pdf]</a>
+            </h3>
+            <p class="entry-desc">
+              Empirically audits a deployed Azerbaijani legal AI service; 41% of answers to users who stated their own amounts, durations, or dates mentioned none of them.
+            </p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="meta-primary">2026</span>
+            <span class="meta-sub">JURIX · Everyday Law</span>
+            <span class="meta-status">Accepted · Ext. abstract</span>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">
+              <a href="papers/asked-again.html" class="title-link">Asked Again: What Changes Between Queries in Azerbaijani Legal Search?</a>
+              <a href="papers/abbasov-2026-asked-again.pdf" target="_blank" rel="noopener noreferrer" class="paper-tag">[pdf]</a>
+            </h3>
+            <p class="entry-desc">
+              Analyzes 151 queries from 79 users: 36% of matters are re-asked, and two-thirds of same-matter pairs change the kind of help requested without adding or correcting a fact.
+            </p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="meta-primary">2026</span>
+            <span class="meta-sub">JURIX · VLE-LEGATO</span>
+            <span class="meta-status">Accepted</span>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">
+              <a href="papers/contestable-norms.html" class="title-link">Globally Contestable Legal Decision Support: Applying ArgEval to Statutory Norms</a>
+              <a href="papers/abbasov-2026-contestable-norms.pdf" target="_blank" rel="noopener noreferrer" class="paper-tag">[pdf]</a>
+            </h3>
+            <p class="entry-desc">
+              Applies ArgEval to statutory norms so an expert's correction to one legal rule reaches every case it covers, with a proof for tests whose elements must all hold.
+            </p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="meta-primary">2026</span>
+            <span class="meta-sub">Manuscript</span>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">
+              <a href="papers/evidence-before-answers.html" class="title-link">Evidence Before Answers: Auditing Source Completeness in a Million-Record Azerbaijani Court Archive</a>
+              <a href="papers/abbasov-2026-evidence-before-answers.pdf" target="_blank" rel="noopener noreferrer" class="paper-tag">[pdf]</a>
+            </h3>
+            <p class="entry-desc">
+              Audits 1,256,719 public court decisions; uncovers no records after March 2026, 18,673 year-field mismatches, and PDFs that pass every structural check while missing the court's reasoning.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-heading">
+      <h2 class="section-heading" id="research-heading">Research Projects</h2>
+
+      <div class="entries">
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="meta-primary">2026</span>
+            <span class="meta-sub">Independent · Python</span>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">
+              <a
+                href="https://github.com/Sabuhi416/Mo-Bayes-reimplemented"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="title-link"
+              >MoBayes, Reproduced and Extended<span class="arrow" aria-hidden="true">↗</span></a>
+            </h3>
+            <p class="entry-desc">
+              Independent reproduction and extension of a clinical diagnostic engine from LiGHT (EPFL). Reproduced the reported 78% accuracy on 50 simulated cases, then found and fixed a type-keying bug in the public code (integer <code>8</code> vs. string <code>"8"</code>) that caused patient-reported scores to be silently skipped at load. Added statement-state tracking so repeated facts count once and corrections replace prior answers, raising accuracy on 400 simulated cases from 70.25% to 76.75%, saving ~two-thirds of a question per interview, and showing how double-counting repeated answers distorts probability and confidence calibration.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <h2 class="section-heading" id="experience-heading">Experience</h2>
+
+      <div class="entries">
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="meta-primary">2025–2026</span>
+            <span class="meta-sub">NAIC · Baku</span>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">AI Product Manager, National Artificial Intelligence Center</h3>
+            <p class="entry-desc">
+              Worked across <em>e-court.ai</em> (with the Judicial-Legal Council), an AI agent for civil servants, <a href="https://e-qanun.ai" target="_blank" rel="noopener noreferrer" class="inline-link">e-qanun.ai<span class="arrow" aria-hidden="true">↗</span></a>, and <a href="https://neyron.ai" target="_blank" rel="noopener noreferrer" class="inline-link">neyron.ai<span class="arrow" aria-hidden="true">↗</span></a>. Collected a 115,000+ Supreme Court decision corpus, exposed systematic claim-granting bias by hand-coding 120 cases, and built a 736-pair claim–judgment citation benchmark. Cut fabricated attachments from ~7% to 0% by tracing errors across 2,506 source documents, raised summary quality from 55.5 to 69.6 chrF on 34,630 records, and specified <em>e-court.ai</em> over 9 revisions so judges remain the decision-makers.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>baku, azerbaijan</span>
+      <span>© 2026 sabuhi abbasov</span>
+    </footer>
+  </main>
+</body>
+</html>
